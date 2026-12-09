@@ -1,0 +1,368 @@
+<Window x:Class="DevAssist.Native.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Icon="Assets/app.ico" SizeToContent="WidthAndHeight"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        FontFamily="Segoe UI Medium, Segoe UI" FontWeight="Normal"
+        TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="Grayscale"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Deactivated="Window_Deactivated" PreviewKeyDown="Window_PreviewKeyDown">
+  <Window.Resources>
+
+    <!-- ===== Palette: cool near-black with a cyan accent ===== -->
+    <SolidColorBrush x:Key="CardBg"        Color="#FF332D27"/>
+    <SolidColorBrush x:Key="CardBorder"    Color="#FF4A423B"/>
+    <SolidColorBrush x:Key="FieldBg"       Color="#FF2A241F"/>
+    <SolidColorBrush x:Key="FieldBorder"   Color="#FF524A43"/>
+    <SolidColorBrush x:Key="FieldHover"    Color="#FF7A6E60"/>
+    <SolidColorBrush x:Key="Accent"        Color="#FFE8C32C"/>
+    <SolidColorBrush x:Key="TextPrimary"   Color="#FFECE9E4"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#FF9A9A9C"/>
+    <SolidColorBrush x:Key="KeyBg"         Color="#FF231C12"/>
+    <SolidColorBrush x:Key="KeyBorder"     Color="#FF3A3022"/>
+    <SolidColorBrush x:Key="KeyText"       Color="#FF968664"/>
+    <SolidColorBrush x:Key="Hairline"      Color="#FF4A423B"/>
+    <FontFamily x:Key="Mono">Cascadia Mono, Consolas, Courier New</FontFamily>
+
+    <LinearGradientBrush x:Key="PanelBorder" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#80E8C32C" Offset="0"/>
+      <GradientStop Color="#FF524A43" Offset="0.25"/>
+      <GradientStop Color="#FF524A43" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- ===== Dropdown toggle ===== -->
+    <ControlTemplate x:Key="ComboToggleTemplate" TargetType="ToggleButton">
+      <Border x:Name="Bd" CornerRadius="8" BorderThickness="1"
+              Background="{StaticResource FieldBg}" BorderBrush="{StaticResource FieldBorder}">
+        <Path x:Name="Chevron" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,13,0"
+              Data="M0,0 L4,4 L8,0" Stroke="{StaticResource TextSecondary}" StrokeThickness="1.6"
+              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+              RenderTransformOrigin="0.5,0.5">
+          <Path.RenderTransform>
+            <RotateTransform Angle="0"/>
+          </Path.RenderTransform>
+        </Path>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource FieldHover}"/>
+          <Setter TargetName="Chevron" Property="Stroke" Value="{StaticResource TextPrimary}"/>
+        </Trigger>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}"/>
+          <Setter TargetName="Chevron" Property="Stroke" Value="{StaticResource Accent}"/>
+          <Setter TargetName="Chevron" Property="RenderTransform">
+            <Setter.Value>
+              <RotateTransform Angle="180"/>
+            </Setter.Value>
+          </Setter>
+        </Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- ===== Dropdown list item: accent bar marks the current choice ===== -->
+    <Style x:Key="SettingsComboItem" TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="14"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Rectangle x:Name="Marker" Width="2" Height="13" RadiusX="1" RadiusY="1"
+                           Fill="{StaticResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Center"
+                           Visibility="Hidden"/>
+                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#FF4A4037"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Marker" Property="Visibility" Value="Visible"/>
+                <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="SettingsCombo" TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Margin" Value="0,7,0,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="ItemContainerStyle" Value="{StaticResource SettingsComboItem}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton Template="{StaticResource ComboToggleTemplate}" Focusable="False" ClickMode="Press"
+                            IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+              <ContentPresenter IsHitTestVisible="False" Margin="13,0,32,0"
+                                VerticalAlignment="Center" HorizontalAlignment="Left"
+                                Content="{TemplateBinding SelectionBoxItem}"
+                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+              <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom"
+                     AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                <Border Background="#FF2C2621" BorderBrush="{StaticResource FieldHover}" BorderThickness="1"
+                        CornerRadius="9" Margin="0,4,0,0" Padding="4"
+                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                  <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto">
+                    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ===== Text ===== -->
+    <Style x:Key="CardTitle" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="11"/>
+    </Style>
+    <Style x:Key="RowLabel" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ===== Cards ===== -->
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource CardBg}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource CardBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="14,12,14,14"/>
+      <Setter Property="Margin" Value="0,10,0,0"/>
+    </Style>
+
+    <!-- ===== Key caps ===== -->
+    <Style x:Key="Key" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource KeyBg}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource KeyBorder}"/>
+      <Setter Property="BorderThickness" Value="1,1,1,2"/>
+      <Setter Property="CornerRadius" Value="5"/>
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="MinWidth" Value="26"/>
+      <Setter Property="Padding" Value="7,0"/>
+      <Setter Property="Margin" Value="4,0,0,0"/>
+    </Style>
+    <Style x:Key="KeyLabel" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource KeyText}"/>
+      <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="ShortcutRow" TargetType="Grid">
+      <Setter Property="Height" Value="30"/>
+    </Style>
+
+    <!-- ===== Quit button ===== -->
+    <ControlTemplate x:Key="QuitTemplate" TargetType="Button">
+      <Border x:Name="Bd" CornerRadius="9" BorderThickness="1"
+              Background="#1AE5322D" BorderBrush="#66E5322D">
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter TargetName="Bd" Property="Background" Value="#40E5322D"/>
+          <Setter TargetName="Bd" Property="BorderBrush" Value="#FFE5322D"/>
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Setter TargetName="Bd" Property="Opacity" Value="0.75"/>
+        </Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
+  </Window.Resources>
+
+  <Border Width="320" Margin="18" CornerRadius="16" BorderThickness="1"
+          BorderBrush="{StaticResource PanelBorder}" Padding="16">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF3E362E" Offset="0"/>
+        <GradientStop Color="#FF3B352F" Offset="1"/>
+      </LinearGradientBrush>
+    </Border.Background>
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.4"/>
+    </Border.Effect>
+
+    <StackPanel>
+
+      <!-- Header -->
+      <Grid Margin="2,0,0,0">
+        <StackPanel Orientation="Horizontal">
+          <Path Width="16" Height="16" Stretch="Uniform" Fill="{StaticResource Accent}"
+                VerticalAlignment="Center" Margin="0,0,10,0">
+            <Path.Data>
+              <CombinedGeometry GeometryCombineMode="Exclude">
+                <CombinedGeometry.Geometry1>
+                  <GeometryGroup FillRule="Nonzero">
+                    <EllipseGeometry Center="0,0" RadiusX="5.6" RadiusY="5.6"/>
+                    <RectangleGeometry Rect="-2.4,-7.25,4.8,14.5"/>
+                    <RectangleGeometry Rect="-2.4,-7.25,4.8,14.5"><RectangleGeometry.Transform><RotateTransform Angle="60"/></RectangleGeometry.Transform></RectangleGeometry>
+                    <RectangleGeometry Rect="-2.4,-7.25,4.8,14.5"><RectangleGeometry.Transform><RotateTransform Angle="120"/></RectangleGeometry.Transform></RectangleGeometry>
+                  </GeometryGroup>
+                </CombinedGeometry.Geometry1>
+                <CombinedGeometry.Geometry2>
+                  <EllipseGeometry Center="0,0" RadiusX="2.8" RadiusY="2.8"/>
+                </CombinedGeometry.Geometry2>
+              </CombinedGeometry>
+            </Path.Data>
+          </Path>
+          <TextBlock Text="Settings" Foreground="{StaticResource TextPrimary}" FontSize="17"
+                     VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <TextBlock Text="close" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
+          <Border Style="{StaticResource Key}" Margin="7,0,0,0"><TextBlock Text="Esc" Style="{StaticResource KeyLabel}"/></Border>
+        </StackPanel>
+      </Grid>
+
+      <!-- Accent hairline under the header -->
+      <Rectangle Height="1" Margin="0,13,0,0">
+        <Rectangle.Fill>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#FFE8C32C" Offset="0"/>
+            <GradientStop Color="#33524A43" Offset="0.55"/>
+            <GradientStop Color="#00524A43" Offset="1"/>
+          </LinearGradientBrush>
+        </Rectangle.Fill>
+      </Rectangle>
+
+      <!-- Languages -->
+      <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+        <StackPanel>
+          <TextBlock Text="Output language" Style="{StaticResource FieldLabel}"/>
+          <ComboBox x:Name="OutputLanguageBox" Style="{StaticResource SettingsCombo}" SelectionChanged="OutputLanguage_Changed">
+            <ComboBoxItem Content="English"/>
+            <ComboBoxItem Content="Spanish"/>
+            <ComboBoxItem Content="French"/>
+            <ComboBoxItem Content="German"/>
+            <ComboBoxItem Content="Portuguese"/>
+            <ComboBoxItem Content="Hindi"/>
+            <ComboBoxItem Content="Chinese"/>
+            <ComboBoxItem Content="Japanese"/>
+            <ComboBoxItem Content="Korean"/>
+            <ComboBoxItem Content="Arabic"/>
+          </ComboBox>
+
+          <TextBlock Text="Code language" Style="{StaticResource FieldLabel}" Margin="0,14,0,0"/>
+          <ComboBox x:Name="CodeLanguageBox" Style="{StaticResource SettingsCombo}" SelectionChanged="CodeLanguage_Changed">
+            <ComboBoxItem Content="Python"/>
+            <ComboBoxItem Content="JavaScript"/>
+            <ComboBoxItem Content="Java"/>
+            <ComboBoxItem Content="C++"/>
+            <ComboBoxItem Content="C#"/>
+            <ComboBoxItem Content="Go"/>
+            <ComboBoxItem Content="Rust"/>
+            <ComboBoxItem Content="TypeScript"/>
+          </ComboBox>
+
+          <!-- The bundled Whisper model (small.en) is English-only, so English is the only option. -->
+          <TextBlock Text="Meeting audio language" Style="{StaticResource FieldLabel}" Margin="0,14,0,0"/>
+          <ComboBox x:Name="AudioLanguageBox" Style="{StaticResource SettingsCombo}" SelectedIndex="0"
+                    Foreground="{StaticResource TextSecondary}">
+            <ComboBoxItem Content="English (recommended)"/>
+          </ComboBox>
+        </StackPanel>
+      </Border>
+
+      <!-- Privacy note -->
+      <Border Background="#1FE8C32C" BorderBrush="#40E8C32C" BorderThickness="1" CornerRadius="10"
+              Padding="12,11,14,12" Margin="0,10,0,0">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Path Data="M7,0 L14,2.6 L14,7.2 C14,11 11.2,13.6 7,15 C2.8,13.6 0,11 0,7.2 L0,2.6 Z"
+                Width="14" Height="16" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.5"
+                StrokeLineJoin="Round" VerticalAlignment="Top" Margin="0,1,11,0"/>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Privacy &amp; visibility" Foreground="{StaticResource Accent}" FontSize="12.5"/>
+            <TextBlock Text="Interview Assistant windows are excluded from supported Windows screen-capture APIs. Some third-party capture tools may still show them."
+                       Foreground="#FFD9D3C7" FontFamily="Segoe UI" FontSize="11.5" TextWrapping="Wrap" LineHeight="16"
+                       Margin="0,4,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Shortcuts -->
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="Shortcuts" Style="{StaticResource CardTitle}" Margin="0,0,0,6"/>
+
+          <Grid Style="{StaticResource ShortcutRow}">
+            <TextBlock Text="Ask AI" Style="{StaticResource RowLabel}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <Border Style="{StaticResource Key}"><TextBlock Text="Ctrl" Style="{StaticResource KeyLabel}"/></Border>
+              <Border Style="{StaticResource Key}"><TextBlock Text="Enter" Style="{StaticResource KeyLabel}"/></Border>
+            </StackPanel>
+          </Grid>
+          <Grid Style="{StaticResource ShortcutRow}">
+            <TextBlock Text="Start over" Style="{StaticResource RowLabel}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <Border Style="{StaticResource Key}"><TextBlock Text="Ctrl" Style="{StaticResource KeyLabel}"/></Border>
+              <Border Style="{StaticResource Key}"><TextBlock Text="G" Style="{StaticResource KeyLabel}"/></Border>
+            </StackPanel>
+          </Grid>
+          <Grid Style="{StaticResource ShortcutRow}">
+            <TextBlock Text="Screenshot" Style="{StaticResource RowLabel}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <Border Style="{StaticResource Key}"><TextBlock Text="Ctrl" Style="{StaticResource KeyLabel}"/></Border>
+              <Border Style="{StaticResource Key}"><TextBlock Text="H" Style="{StaticResource KeyLabel}"/></Border>
+            </StackPanel>
+          </Grid>
+          <Grid Style="{StaticResource ShortcutRow}">
+            <TextBlock Text="Show / hide" Style="{StaticResource RowLabel}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <Border Style="{StaticResource Key}"><TextBlock Text="Ctrl" Style="{StaticResource KeyLabel}"/></Border>
+              <Border Style="{StaticResource Key}"><TextBlock Text="B" Style="{StaticResource KeyLabel}"/></Border>
+            </StackPanel>
+          </Grid>
+
+          <Rectangle Height="1" Fill="{StaticResource Hairline}" Margin="0,7,0,7"/>
+
+          <Grid Style="{StaticResource ShortcutRow}">
+            <TextBlock Text="Move toolbar" Style="{StaticResource RowLabel}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <Border Style="{StaticResource Key}"><TextBlock Text="Ctrl" Style="{StaticResource KeyLabel}"/></Border>
+              <Border Style="{StaticResource Key}" Margin="8,0,0,0"><TextBlock Text="&#x2191;" Style="{StaticResource KeyLabel}"/></Border>
+              <Border Style="{StaticResource Key}"><TextBlock Text="&#x2193;" Style="{StaticResource KeyLabel}"/></Border>
+              <Border Style="{StaticResource Key}"><TextBlock Text="&#x2190;" Style="{StaticResource KeyLabel}"/></Border>
+              <Border Style="{StaticResource Key}"><TextBlock Text="&#x2192;" Style="{StaticResource KeyLabel}"/></Border>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Button Template="{StaticResource QuitTemplate}" Height="38" Margin="0,14,0,0" Cursor="Hand"
+              Focusable="False" Foreground="#FFFF8A85" FontSize="13"
+              Content="Quit Interview Assistant" Click="Quit_Click"/>
+    </StackPanel>
+  </Border>
+</Window>

@@ -1,0 +1,18 @@
+<Window x:Class="DevAssist.Native.ScreenshotThumbWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Screenshot strip" Icon="Assets/app.ico"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize" ShowActivated="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Focusable="False">
+  <!-- Strip of up to 5 screenshot thumbnails that sits on top of the toolbar until Start Over -->
+  <Border Margin="8" CornerRadius="12" BorderThickness="1" BorderBrush="#88FFFFFF"
+          Background="#E62A2A2A" Padding="3">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="10" ShadowDepth="2" Direction="270" Opacity="0.5"/>
+    </Border.Effect>
+    <StackPanel x:Name="Strip" Orientation="Horizontal"/>
+  </Border>
+</Window>

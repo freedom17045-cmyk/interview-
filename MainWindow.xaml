@@ -1,0 +1,237 @@
+<Window x:Class="DevAssist.Native.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DevAssist" Icon="Assets/app.ico" Height="850" Width="1180" MinHeight="720" MinWidth="980"
+        WindowStartupLocation="CenterScreen" Background="#FF090A0B" Foreground="#FFF5F4EF">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Gold" Color="#FFD9C45A"/>
+    <SolidColorBrush x:Key="GoldSoft" Color="#2EE8C83F"/>
+    <SolidColorBrush x:Key="Panel" Color="#F01D1D1A"/>
+    <SolidColorBrush x:Key="Muted" Color="#FFAAA99F"/>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#FFF4F0DF"/><Setter Property="Background" Value="#FF292A25"/>
+      <Setter Property="BorderBrush" Value="#FF555044"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="13,8"/><Setter Property="Margin" Value="4"/>
+      <Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="#FFF5F4EF"/><Setter Property="Background" Value="#FF101110"/>
+      <Setter Property="BorderBrush" Value="#FF45443A"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12"/><Setter Property="CaretBrush" Value="#FFE8C83F"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="#FFF5F4EF"/><Setter Property="Background" Value="#FF1C1D19"/>
+      <Setter Property="BorderBrush" Value="#FF555044"/><Setter Property="Padding" Value="7"/>
+      <Setter Property="MinWidth" Value="135"/>
+    </Style>
+    <Style x:Key="TabKey" TargetType="Border">
+      <Setter Property="Background" Value="#FF45401F"/><Setter Property="BorderBrush" Value="#FF847430"/>
+      <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="7,3"/><Setter Property="MinWidth" Value="25"/>
+      <Setter Property="Margin" Value="5,0,0,0"/>
+    </Style>
+    <Style x:Key="TabKeyText" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#FFF2E08A"/><Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <ControlTemplate x:Key="PillTabTemplate" TargetType="Button">
+      <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="1" CornerRadius="20" Padding="{TemplateBinding Padding}">
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style x:Key="PillTab" TargetType="Button">
+      <Setter Property="Template" Value="{StaticResource PillTabTemplate}"/>
+      <Setter Property="Padding" Value="18,9"/><Setter Property="Margin" Value="0,0,10,0"/>
+      <Setter Property="Background" Value="#1AFFFFFF"/><Setter Property="BorderBrush" Value="#40FFFFFF"/>
+      <Setter Property="Foreground" Value="#FFF7F4EA"/><Setter Property="Focusable" Value="False"/>
+    </Style>
+    <ControlTemplate x:Key="DashedPillTemplate" TargetType="Button">
+      <Grid>
+        <Rectangle RadiusX="20" RadiusY="20" Stroke="#FFC8B44A" StrokeThickness="1.2"
+                   StrokeDashArray="3 3" Fill="#14C8B44A"/>
+        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Grid>
+    </ControlTemplate>
+    <Style x:Key="TranscriptBubble" TargetType="Border">
+      <Setter Property="Background" Value="#CC6E6430"/><Setter Property="BorderBrush" Value="#FFB3A24A"/>
+      <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="22"/>
+      <Setter Property="Padding" Value="28,12"/><Setter Property="Margin" Value="0,0,0,10"/>
+      <Setter Property="HorizontalAlignment" Value="Right"/>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid Margin="22,17,22,12">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Image Source="Assets/logo.png" Width="36" Height="36" Margin="0,0,11,0"
+               RenderOptions.BitmapScalingMode="HighQuality"/>
+        <StackPanel><TextBlock Text="DevAssist" FontSize="16" FontWeight="Bold"/>
+          <TextBlock Text="Question workspace" FontSize="10" Foreground="#FF8E8C82" Margin="0,2,0,0"/></StackPanel>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+        <Ellipse Width="7" Height="7" Fill="#FF74C69D" Margin="0,0,7,0"/>
+        <TextBlock Text="Ready" Foreground="#FFAAA99F" FontSize="11" VerticalAlignment="Center"/>
+      </StackPanel>
+    </Grid>
+    <Border Grid.Row="1" Visibility="Collapsed" Margin="22,0,22,16" Padding="9,7" CornerRadius="26"
+            Background="#F0121312" BorderBrush="#49E8C83F" BorderThickness="1"
+            HorizontalAlignment="Center">
+      <Grid>
+      <StackPanel x:Name="ExpandedToolbar" Orientation="Horizontal" HorizontalAlignment="Center">
+        <Button Content="Take Screenshot   Ctrl + H" Background="Transparent" BorderBrush="Transparent"
+                Click="Screenshot_Click"/>
+        <Button Content="Process Question   Ctrl + Enter" Background="#FFE8C83F" Foreground="#FF17140A"
+                BorderBrush="#FFE8C83F" Click="Ask_Click"/>
+        <Border Width="1" Height="24" Background="#44FFFFFF" Margin="8,0"/>
+        <Button Content="⚙" Width="38" FontSize="17" Background="Transparent" BorderBrush="Transparent"
+                ToolTip="Settings and keyboard shortcuts" Click="Settings_Click"/>
+        <Button Content="Compact" Background="Transparent" BorderBrush="Transparent"
+                Foreground="#FFAAA99F" Click="CompactToolbar_Click"/>
+      </StackPanel>
+      <StackPanel x:Name="CompactToolbar" Orientation="Horizontal" HorizontalAlignment="Center" Visibility="Collapsed">
+        <Image Source="Assets/logo.png" Width="20" Height="20" Margin="8,0,8,0" VerticalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"/>
+        <TextBlock Text="DevAssist" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+        <Button Content="Expand toolbar" Background="#2EE8C83F" BorderBrush="#66E8C83F"
+                Foreground="#FFF3DC7D" Click="ExpandToolbar_Click"/>
+      </StackPanel>
+      </Grid>
+    </Border>
+    <Border Grid.Row="2" Margin="22,0,22,22" CornerRadius="22" BorderBrush="#55CFC8A8" BorderThickness="1"
+            Background="#F0302F2A" Padding="0">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#40000000" BorderBrush="#22FFFFFF" BorderThickness="0,0,0,1" Padding="16,12"
+                CornerRadius="22,22,0,0">
+          <DockPanel>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+              <TextBlock Text="Language:" Foreground="#FFE8E5DC" FontSize="12" VerticalAlignment="Center" Margin="0,0,9,0"/>
+              <ComboBox x:Name="LanguageBox" SelectedIndex="0" SelectionChanged="Language_Changed">
+                <ComboBoxItem Content="Python"/><ComboBoxItem Content="JavaScript"/><ComboBoxItem Content="Java"/>
+                <ComboBoxItem Content="C++"/><ComboBoxItem Content="C#"/><ComboBoxItem Content="Go"/>
+                <ComboBoxItem Content="Rust"/><ComboBoxItem Content="TypeScript"/>
+              </ComboBox>
+              <Button Content="⚙" FontSize="16" Padding="10,6" Background="Transparent" BorderBrush="Transparent"
+                      ToolTip="Settings" Click="Settings_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Button x:Name="ResponseTab" Style="{StaticResource PillTab}" Click="ResponseTab_Click"
+                      Background="#33C8B44A" BorderBrush="#FFC8B44A">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Response" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <Border Style="{StaticResource TabKey}" Margin="10,0,0,0"><TextBlock Text="Alt" Style="{StaticResource TabKeyText}"/></Border>
+                  <Border Style="{StaticResource TabKey}"><TextBlock Text="1" Style="{StaticResource TabKeyText}"/></Border>
+                </StackPanel>
+              </Button>
+              <Button x:Name="TranscriptsTab" Style="{StaticResource PillTab}" Click="TranscriptsTab_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="Transcripts" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <Border Style="{StaticResource TabKey}" Margin="10,0,0,0"><TextBlock Text="Alt" Style="{StaticResource TabKeyText}"/></Border>
+                  <Border Style="{StaticResource TabKey}"><TextBlock Text="2" Style="{StaticResource TabKeyText}"/></Border>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+        <Grid x:Name="TranscriptsView" Grid.Row="1" Margin="18" Visibility="Collapsed">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <TextBlock Text="AI Transcripts" Foreground="#FFF7F4EA" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,14,0,14">
+            <StackPanel x:Name="TranscriptStack" VerticalAlignment="Bottom">
+              <TextBlock x:Name="TranscriptEmpty" Text="Press Start Interview to see live transcript bubbles here."
+                         Foreground="#FFAAA99F" HorizontalAlignment="Center" Margin="0,60,0,0"/>
+            </StackPanel>
+          </ScrollViewer>
+          <Button Grid.Row="2" HorizontalAlignment="Center" Template="{StaticResource DashedPillTemplate}"
+                  Padding="22,10" Background="Transparent" BorderThickness="0" Click="StartOver_Click" Focusable="False">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="Start Over" Foreground="#FFF7F4EA" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <Border Style="{StaticResource TabKey}" Margin="10,0,0,0"><TextBlock Text="Ctrl" Style="{StaticResource TabKeyText}"/></Border>
+              <Border Style="{StaticResource TabKey}"><TextBlock Text="G" Style="{StaticResource TabKeyText}"/></Border>
+            </StackPanel>
+          </Button>
+        </Grid>
+        <Grid x:Name="ResponseView" Grid.Row="1" Margin="18">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.25*"/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <StackPanel Grid.ColumnSpan="2" Margin="0,0,0,14">
+            <TextBlock Text="SCREENSHOT QUEUE" Foreground="#FFD9C45A" FontSize="12" FontWeight="Bold"/>
+            <TextBlock Text="Captured problem screenshots" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/>
+          </StackPanel>
+          <Border Grid.Row="1" Grid.Column="0" Background="#5C050607" BorderBrush="#18FFFFFF" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,9,0">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="Screenshots" FontSize="13" FontWeight="Bold"/>
+                <TextBlock x:Name="ScreenshotCount" Text="  •  0 captured" Foreground="#FFAAA99F" FontSize="11" VerticalAlignment="Center"/>
+              </StackPanel>
+              <ListBox x:Name="ScreenshotList" Background="Transparent" BorderThickness="0"
+                       Foreground="#FFF5F4EF" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <Border Background="#FF20211D" BorderBrush="#33444444" BorderThickness="1"
+                            CornerRadius="8" Padding="8" Margin="0,0,0,8">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="132"/>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#FF090A09" CornerRadius="5" ClipToBounds="True"
+                                Height="76" Width="120" HorizontalAlignment="Left">
+                          <Image Source="{Binding Preview}" Stretch="Uniform"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
+                          <TextBlock Text="{Binding FileName}" FontSize="11" FontWeight="SemiBold"
+                                     TextTrimming="CharacterEllipsis"/>
+                          <TextBlock Text="{Binding CapturedAt}" FontSize="10" Foreground="#FFAAA99F"
+                                     Margin="0,5,0,0"/>
+                        </StackPanel>
+                        <Button Grid.Column="2" Content="Remove" Padding="7,4"
+                                VerticalAlignment="Center" Click="DeleteScreenshot_Click"/>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock x:Name="QueueEmpty" Text="No screenshots yet. Use Take Screenshot to add one." Foreground="#FF8E8C82" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </DockPanel>
+          </Border>
+          <Border Grid.Row="1" Grid.Column="1" Background="#5C050607" BorderBrush="#18FFFFFF" BorderThickness="1" CornerRadius="12" Padding="15" Margin="9,0,0,0">
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <TextBlock Text="QUESTION / AI WORKSPACE" Foreground="#FFD9C45A" FontSize="12" FontWeight="Bold"/>
+              <TextBox x:Name="AnswerBox" Grid.Row="1" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
+                       VerticalScrollBarVisibility="Auto" Margin="0,12,0,12" Background="#FF101110"/>
+              <TextBox x:Name="QuestionBox" Grid.Row="2" Height="88" AcceptsReturn="True" TextWrapping="Wrap"
+                       VerticalScrollBarVisibility="Auto" Margin="0,0,0,8"/>
+              <DockPanel Grid.Row="3">
+                <TextBlock x:Name="ChatStatus" Text="Click Connect ChatGPT to get started." Foreground="#FFAAA99F" FontSize="10" VerticalAlignment="Center"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                  <Button Content="Connect ChatGPT" Click="ConnectChatGPT_Click"/>
+                  <Button Content="Open ChatGPT" Click="ManualChatGPT_Click"/>
+                  <Button Content="Process Question  →" Background="#FFE8C83F" Foreground="#FF17140A" BorderBrush="#FFE8C83F" Click="Ask_Click"/>
+                </StackPanel>
+              </DockPanel>
+            </Grid>
+          </Border>
+          <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#1AE8C83F" CornerRadius="10" Padding="12" Margin="0,14,0,0">
+            <DockPanel>
+              <TextBlock Text="VOICE / AUDIO" Foreground="#FFE8C83F" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+              <CheckBox x:Name="MicCheck" Content="Include microphone (voice)" Foreground="#FFE5E2D6" Margin="18,0,8,0" VerticalAlignment="Center"/>
+              <Button x:Name="RecordButton" Content="Start audio capture" Click="Record_Click"/>
+              <Button Content="Transcribe latest" Click="Transcribe_Click"/>
+              <TextBlock x:Name="CaptureStatus" Text="Audio capture is off." Foreground="#FFAAA99F" FontSize="10" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
