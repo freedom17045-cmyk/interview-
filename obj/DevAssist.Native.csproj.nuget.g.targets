@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.vulkan\1.9.1\build\Whisper.net.Runtime.Vulkan.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.vulkan\1.9.1\build\Whisper.net.Runtime.Vulkan.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.openvino\1.9.1\build\Whisper.net.Runtime.OpenVino.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.openvino\1.9.1\build\Whisper.net.Runtime.OpenVino.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.noavx\1.9.1\build\Whisper.net.Runtime.NoAvx.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.noavx\1.9.1\build\Whisper.net.Runtime.NoAvx.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.metal\1.9.1\build\Whisper.net.Runtime.Metal.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.metal\1.9.1\build\Whisper.net.Runtime.Metal.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.cuda12.windows\1.9.1\build\Whisper.net.Runtime.Cuda12.Windows.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.cuda12.windows\1.9.1\build\Whisper.net.Runtime.Cuda12.Windows.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.cuda12.linux\1.9.1\build\Whisper.net.Runtime.Cuda12.Linux.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.cuda12.linux\1.9.1\build\Whisper.net.Runtime.Cuda12.Linux.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.cuda.windows\1.9.1\build\Whisper.net.Runtime.Cuda.Windows.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.cuda.windows\1.9.1\build\Whisper.net.Runtime.Cuda.Windows.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.cuda.linux\1.9.1\build\Whisper.net.Runtime.Cuda.Linux.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.cuda.linux\1.9.1\build\Whisper.net.Runtime.Cuda.Linux.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime.coreml\1.9.1\build\Whisper.net.Runtime.CoreML.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime.coreml\1.9.1\build\Whisper.net.Runtime.CoreML.targets')" />
+    <Import Project="$(NuGetPackageRoot)whisper.net.runtime\1.9.1\build\Whisper.net.Runtime.targets" Condition="Exists('$(NuGetPackageRoot)whisper.net.runtime\1.9.1\build\Whisper.net.Runtime.targets')" />
+    <Import Project="$(NuGetPackageRoot)microsoft.extensions.logging.abstractions\8.0.0\buildTransitive\net6.0\Microsoft.Extensions.Logging.Abstractions.targets" Condition="Exists('$(NuGetPackageRoot)microsoft.extensions.logging.abstractions\8.0.0\buildTransitive\net6.0\Microsoft.Extensions.Logging.Abstractions.targets')" />
+  </ImportGroup>
+</Project>
